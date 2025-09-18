@@ -21,6 +21,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
 }
 header .logo {
   font-size: 1.5rem;
@@ -54,7 +55,7 @@ header .logo {
 /* ===== HERO SECTION ===== */
 .hero {
   text-align: center;
-  padding: 80px 20px;
+  /* padding: 80px 20px; */
   background: #e3f2fd;
 }
 .hero h1 {
@@ -130,7 +131,50 @@ footer {
   margin-top: 40px;
 }
 
+/* ===== DROPDOWN ===== */
+.dropdown {
+  position: relative;
+}
+.dropdown-toggle {
+  cursor: pointer;
+}
+/* Default hidden menu */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #1e90ff;
+  flex-direction: column;
+  min-width: 160px;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  z-index: 999;
+}
+.dropdown-menu li a {
+  display: block;
+  padding: 10px 15px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+.dropdown-menu li a:hover {
+  background: #104e8b;
+}
+/* JS toggles this */
+.dropdown.open .dropdown-menu {
+  display: flex;
+}
+
 /* ===== RESPONSIVE STYLES ===== */
+@media (min-width: 769px) {
+  /* Desktop hover option if desired */
+  .dropdown:hover .dropdown-menu {
+    display: flex;
+  }
+}
+
 @media (max-width: 1024px) {
   .hero h1 {
     font-size: 2rem;
@@ -138,7 +182,6 @@ footer {
 }
 
 @media (max-width: 768px) {
-  /* Stack header items */
   header {
     padding: 15px 20px;
   }
@@ -156,15 +199,28 @@ footer {
   }
   .navbar ul {
     flex-direction: column;
-    align-items: center;
-    padding: 15px 0;
+    align-items: flex-start;
+    padding: 15px;
+  }
+  .navbar ul li {
+    width: 100%;
   }
   .navbar ul li a {
-    margin: 12px 0;
-    font-size: 1.1rem;
+    color: #fff;
+    width: 100%;
+    display: block;
+    margin: 8px 0;
   }
   .menu-toggle {
     display: block;
+  }
+  .dropdown-menu {
+    position: static;
+    background: #1e90ff;
+    box-shadow: none;
+    border-radius: 0;
+    width: 100%;
+    padding-left: 15px;
   }
 
   @keyframes slideDown {
